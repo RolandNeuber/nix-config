@@ -1,4 +1,4 @@
-{ ... }:
+{ config, lib, ... }:
 {
   services.activitywatch = {
     enable = true;
@@ -16,5 +16,9 @@
         };
       };
     };
+  };
+  systemd.user.targets.activitywatch = lib.mkIf (config.services.activitywatch.enable) {
+    Unit.After = lib.mkForce ["graphical-session.target"];
+    Install.WantedBy = lib.mkForce ["graphical-session.target"];
   };
 }

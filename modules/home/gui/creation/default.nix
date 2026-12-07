@@ -6,5 +6,6 @@
 #   ./kicad.nix
     ./libreoffice.nix
     ./obsidian.nix
+    ./inkscape.nix
   ];
 }
