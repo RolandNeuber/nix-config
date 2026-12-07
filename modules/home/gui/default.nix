@@ -6,12 +6,12 @@
     ./japanese
     ./activitywatch.nix
     ./bottles.nix
-    ./cinnamon.nix
+    # ./cinnamon.nix
     ./easytag.nix
 #    ./eduroam.nix
     ./engrampa.nix
     ./firefox.nix
-#    ./hyprland
+    ./hyprland
     ./freecad.nix
     ./kicad.nix
     ./password_manager

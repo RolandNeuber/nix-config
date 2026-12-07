@@ -11,7 +11,7 @@ in {
         #../wallpapers/eva-wallpaper.png
       ];
       wallpaper = [
-        "eDP-1, ${wallpaper}"
+        "DP-3, ${wallpaper}"
       ];
     };
   };

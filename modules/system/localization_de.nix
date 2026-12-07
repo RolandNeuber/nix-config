@@ -20,4 +20,11 @@
 
   # Configure console keymap
   console.keyMap = "de";
+
+  # Configure language for GDM
+  services.xserver.xkb = {
+    layout = "de";
+    variant = "";
+    options = "";
+  };
 }
