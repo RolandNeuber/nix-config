@@ -194,7 +194,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("hypridle")
-    hl.exec_cmd("hyprctl setcursor rose-pine-hyprcursor 24")
+    -- hl.exec_cmd("hyprctl setcursor rose-pine-hyprcursor 24")
+    hl.exec_cmd("udiskie")
 
     -- GTK theme settings
     hl.exec_cmd([[dconf write /org/gnome/desktop/interface/gtk-theme "'Adwaita'"]])
@@ -211,7 +212,7 @@ end)
 -- =========================================
 
 -- Applications
-hl.bind(mod .. " + F", hl.dsp.exec_cmd("firefox"))
+hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + R", hl.dsp.exec_cmd(menu))
@@ -290,15 +291,28 @@ hl.bind("XF86AudioRaiseVolume",
     { locked = true, repeating = true }
 )
 
+hl.bind("XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),
+    { description = "Volume up", repeating = true })
+
 hl.bind("XF86AudioLowerVolume",
     hl.dsp.exec_cmd("pw-volume change -2.5%; pkill -RTMIN+8 waybar"),
     { locked = true, repeating = true }
 )
 
+hl.bind("XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    { description = "Volume down", repeating = true })
+
 hl.bind("XF86AudioMute",
     hl.dsp.exec_cmd("pw-volume mute toggle; pkill -RTMIN+8 waybar"),
     { locked = true }
 )
+
+hl.bind("XF86AudioMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    { description = "Mute audio" })
+
 
 hl.bind("XF86AudioMicMute",
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),

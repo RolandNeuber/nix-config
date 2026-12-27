@@ -5,7 +5,8 @@
     settings = {
       devices = {
         "Ugreen NAS" = { 
-          id = "W3QKBH3-NLSYW42-VVLUHU4-4QUMV6Z-WFI22BA-XOXJM73-VFBFFR5-6ZW43QL"; 
+          id = "W3QKBH3-NLSYW42-VVLUHU4-4QUMV6Z-WFI22BA-XOXJM73-VFBFFR5-6ZW43QL";
+          introducer = true; 
         };
       };
       folders = {

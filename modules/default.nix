@@ -1,11 +1,12 @@
 { ... }:
 {
   imports = [
-    # ./cinnamon_de.nix
+    ./cinnamon_de.nix
     ./development
     ./gaming
     ./home_manager.nix
-    ./hyprland.nix
+    # ./hyprland.nix
+    ./japanese_keyboard.nix
 #    ./ladybird.nix
     ./system
     ./tailscale.nix

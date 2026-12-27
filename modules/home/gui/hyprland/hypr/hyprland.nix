@@ -58,6 +58,11 @@
   xdg.configFile."hypr/hyprland.lua".source =
     ./hyprland.lua;
 
+  # Automatic USB drive mounting
+  services.udiskie.enable = true;
+
+  services.playerctld.enable = true;
+
   # Optional: Electron Wayland support
   # home.sessionVariables.NIXOS_OZONE_WL = "1";
 }
